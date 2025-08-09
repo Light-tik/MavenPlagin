@@ -13,6 +13,10 @@
             <id>sk</id>
             <name>Svetlana Kuzminova</name>
             <email>s.kuzminova@gmail.com</email>
+            <roles>
+                <role>developer</role>
+            </roles>
+            <timezone>Russia/Stavropol</timezone>
         </developer>
     </developers>
 

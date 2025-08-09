@@ -26,6 +26,8 @@ public class ShowDevelopersMojo extends AbstractMojo {
             getLog().info("Developer: " + developer.getId());
             getLog().info("Name: " + developer.getName());
             getLog().info("Email: " + developer.getEmail());
+            getLog().info("Role: " + developer.getRoles());
+            getLog().info("TimeZone: " + developer.getTimezone());
         }
     }
 }
