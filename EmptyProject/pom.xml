@@ -18,6 +18,11 @@
             </roles>
             <timezone>Russia/Stavropol</timezone>
         </developer>
+        <developer>
+            <id>dev2</id>
+            <name>Developer 2</name>
+            <timezone>Russia/Moscow</timezone>
+        </developer>
     </developers>
 
     <properties>

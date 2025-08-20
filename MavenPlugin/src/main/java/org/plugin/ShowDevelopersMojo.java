@@ -4,13 +4,15 @@ import org.apache.maven.model.Developer;
 import org.apache.maven.plugin.AbstractMojo;
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugin.MojoFailureException;
+import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
 import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.project.MavenProject;
 
 import java.util.List;
+import java.util.Objects;
 
-@Mojo(name = "show-developers")
+@Mojo(name = "show-developers", defaultPhase = LifecyclePhase.VERIFY)
 public class ShowDevelopersMojo extends AbstractMojo {
 
     @Parameter(defaultValue = "${project}", readonly = true)
@@ -20,14 +22,18 @@ public class ShowDevelopersMojo extends AbstractMojo {
     public void execute() throws MojoExecutionException, MojoFailureException {
         List<Developer> developers = project.getDevelopers();
         if (developers.isEmpty()) {
-            getLog().info("No developers found");
+            getLog().warn("No developers found");
         }
         for (Developer developer : developers) {
-            getLog().info("Developer: " + developer.getId());
-            getLog().info("Name: " + developer.getName());
-            getLog().info("Email: " + developer.getEmail());
-            getLog().info("Role: " + developer.getRoles());
-            getLog().info("TimeZone: " + developer.getTimezone());
+            String roles = developer.getRoles() == null || developer.getRoles().isEmpty()
+                    ? "no roles"
+                    : developer.getRoles().toString();
+
+            getLog().info("Developer: " + Objects.toString(developer.getId(), "unknown id"));
+            getLog().info("Name: " + Objects.toString(developer.getName(), "unknown name"));
+            getLog().info("Email: " + Objects.toString(developer.getEmail(), "unknown email"));
+            getLog().info("Role: " + roles);
+            getLog().info("TimeZone: " + Objects.toString(developer.getTimezone(), "default timezone"));
         }
     }
 }
